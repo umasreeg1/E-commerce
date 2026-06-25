@@ -1,0 +1,74 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-8">
+
+        <div class="card border-0 shadow-sm rounded-4">
+
+            <div class="card-body p-4 p-md-5">
+
+                <!-- Status + Title -->
+                <div class="d-flex justify-content-between align-items-start mb-3">
+
+                    {% if product.stock > 0 %}
+                        <span class="badge bg-success px-3 py-2 rounded-pill">
+                            In Stock
+                        </span>
+                    {% else %}
+                        <span class="badge bg-danger px-3 py-2 rounded-pill">
+                            Out of Stock
+                        </span>
+                    {% endif %}
+
+                </div>
+
+                <h2 class="fw-bold mb-3">
+                    {{ product.name }}
+                </h2>
+
+                <hr>
+
+                <!-- Description -->
+                <p class="text-muted lead">
+                    {{ product.description }}
+                </p>
+
+                <!-- Price -->
+                <h3 class="text-primary fw-bold mt-4">
+                    ₹ {{ product.price }}
+                </h3>
+
+                <!-- Stock -->
+                <p class="mb-4">
+                    <span class="fw-semibold">Available Quantity:</span>
+                    {{ product.stock }}
+                </p>
+
+                <!-- Buttons -->
+                <div class="d-flex flex-wrap gap-2">
+
+                    <a href="/add-to-cart/{{ product.id }}/"
+                       class="btn btn-success btn-lg rounded-pill px-4
+                       {% if product.stock == 0 %}disabled{% endif %}">
+                        Add to Cart
+                    </a>
+
+                    <a href="/"
+                       class="btn btn-outline-secondary btn-lg rounded-pill px-4">
+                        Back to Home
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

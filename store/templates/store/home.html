@@ -1,0 +1,90 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+
+<!-- HERO -->
+<div class="bg-primary text-white p-5 rounded-4 shadow-sm mb-5">
+
+    <div class="row align-items-center">
+
+        <div class="col-md-8">
+
+            <h1 class="fw-bold display-6">
+                Shop Smarter.
+            </h1>
+
+            <p class="text-white-50 mt-3">
+                Discover premium products with secure checkout,
+                order tracking, and a seamless shopping experience.
+            </p>
+
+            <a href="#products" class="btn btn-warning btn-lg rounded-pill px-4 mt-3">
+                Explore Products
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- HEADER -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h3 class="fw-bold mb-0" id="products">
+        Featured Products
+    </h3>
+
+    <span class="badge bg-dark px-3 py-2">
+        {{ products.count }} Products Available
+    </span>
+
+</div>
+
+<!-- PRODUCT GRID -->
+<div class="row g-4">
+
+{% for product in products %}
+
+<div class="col-12 col-sm-6 col-lg-4">
+
+    <div class="card border-0 shadow-sm h-100 rounded-4">
+
+        <div class="card-body d-flex flex-column">
+
+            <h5 class="fw-bold">
+                {{ product.name }}
+            </h5>
+
+            <p class="text-muted small">
+                {{ product.description|truncatechars:90 }}
+            </p>
+
+            <div class="mt-auto">
+
+                <h4 class="text-primary fw-bold">
+                    ₹{{ product.price }}
+                </h4>
+
+                <p class="mb-2 small">
+                    <strong>Stock:</strong> {{ product.stock }}
+                </p>
+
+                <a href="/product/{{ product.id }}/"
+                   class="btn btn-outline-primary w-100 rounded-pill">
+                    View Product
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}
